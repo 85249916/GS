@@ -331,32 +331,86 @@
                 <button class="big-btn" onclick="openSZ7()">
                     <span class="big-btn-icon">📍</span>
                     <span class="big-btn-text">
-                        <div class="big-btn-title">苏州7参数</div>
+                        <div class="big-btn-title">苏州七参数</div>
                         <div class="big-btn-sub">Suzhou 7-Parameter Transformation</div>
                     </span>
                 </button>
 
-                <!-- 坐标转换（预留） -->
-                <button class="big-btn" onclick="showComingSoon()">
-                    <span class="big-btn-icon">🔄</span>
+                <!-- 昆山七参数 -->
+                <button class="big-btn" onclick="open4Param('昆山七参数.html')">
+                    <span class="big-btn-icon">📍</span>
                     <span class="big-btn-text">
-                        <div class="big-btn-title">坐标转换</div>
-                        <div class="big-btn-sub">Coordinate Transformation</div>
+                        <div class="big-btn-title">昆山七参数</div>
+                        <div class="big-btn-sub">Kunshan 7-Parameter</div>
                     </span>
                 </button>
 
-                <!-- 坐标查询（预留） -->
-                <button class="big-btn" onclick="showComingSoon()">
-                    <span class="big-btn-icon">🔍</span>
+                <!-- 吴江七参数 -->
+                <button class="big-btn" onclick="open4Param('吴江七参数.html')">
+                    <span class="big-btn-icon">📍</span>
                     <span class="big-btn-text">
-                        <div class="big-btn-title">坐标查询</div>
-                        <div class="big-btn-sub">Coordinate Query</div>
+                        <div class="big-btn-title">吴江七参数</div>
+                        <div class="big-btn-sub">Wujiang 7-Parameter</div>
+                    </span>
+                </button>
+
+                <!-- 海宁4参 -->
+                <button class="big-btn" onclick="open4Param('海宁4参.html')">
+                    <span class="big-btn-icon">📍</span>
+                    <span class="big-btn-text">
+                        <div class="big-btn-title">海宁四参数</div>
+                        <div class="big-btn-sub">Haining 4-Parameter</div>
+                    </span>
+                </button>
+
+                <!-- 乍浦4参 -->
+                <button class="big-btn" onclick="open4Param('乍浦4参.html')">
+                    <span class="big-btn-icon">📍</span>
+                    <span class="big-btn-text">
+                        <div class="big-btn-title">乍浦四参数</div>
+                        <div class="big-btn-sub">Zhapu 4-Parameter</div>
+                    </span>
+                </button>
+
+                <!-- 海盐4参 -->
+                <button class="big-btn" onclick="open4Param('海盐4参.html')">
+                    <span class="big-btn-icon">📍</span>
+                    <span class="big-btn-text">
+                        <div class="big-btn-title">海盐四参数</div>
+                        <div class="big-btn-sub">Haiyan 4-Parameter</div>
+                    </span>
+                </button>
+
+                <!-- 嘉善4参 -->
+                <button class="big-btn" onclick="open4Param('嘉善4参.html')">
+                    <span class="big-btn-icon">📍</span>
+                    <span class="big-btn-text">
+                        <div class="big-btn-title">嘉善四参数</div>
+                        <div class="big-btn-sub">Jiashan 4-Parameter</div>
+                    </span>
+                </button>
+
+                <!-- 平湖4参 -->
+                <button class="big-btn" onclick="open4Param('平湖4参.html')">
+                    <span class="big-btn-icon">📍</span>
+                    <span class="big-btn-text">
+                        <div class="big-btn-title">平湖四参数</div>
+                        <div class="big-btn-sub">Pinghu 4-Parameter</div>
+                    </span>
+                </button>
+
+                <!-- 桐乡4参 -->
+                <button class="big-btn" onclick="open4Param('桐乡4参.html')">
+                    <span class="big-btn-icon">📍</span>
+                    <span class="big-btn-text">
+                        <div class="big-btn-title">桐乡四参数</div>
+                        <div class="big-btn-sub">Tongxiang 4-Parameter</div>
                     </span>
                 </button>
             </div>
 
             <!-- 提示 -->
-            <div class="hint">💡 点击"苏州7参数"查看苏州地区坐标转换参数</div>
+            <div class="hint">💡 选择对应区域的四参数进行坐标转换</div>
 
             <!-- 底部 -->
             <footer>Coordinate Query System v1.0</footer>
@@ -503,13 +557,34 @@
             setTimeout(() => flash.remove(), 600);
 
             setTimeout(() => {
-                window.location.href = 'sz7.html';
+                window.location.href = '苏州七参数.html';
             }, 300);
         }
 
-        // ========== 待开发提示 ==========
-        function showComingSoon() {
-            alert('此功能正在开发中，敬请期待！');
+        // ========== 打开4参数页面 ==========
+        function open4Param(page) {
+            const btn = event?.target?.closest('.big-btn');
+            if (btn) {
+                btn.style.transform = 'scale(0.95)';
+                setTimeout(() => { btn.style.transform = ''; }, 150);
+            }
+
+            const app = document.getElementById('app');
+            const flash = document.createElement('div');
+            flash.style.cssText = `
+                position: absolute; top: 50%; left: 50%;
+                width: 10px; height: 10px; border-radius: 50%;
+                background: rgba(0,230,118,0.6);
+                transform: translate(-50%, -50%);
+                pointer-events: none; z-index: 10;
+                animation: flashAnim 0.6s ease-out forwards;
+            `;
+            app.appendChild(flash);
+            setTimeout(() => flash.remove(), 600);
+
+            setTimeout(() => {
+                window.location.href = page;
+            }, 300);
         }
 
         // 添加闪光动画

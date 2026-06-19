@@ -419,6 +419,32 @@
             filter: drop-shadow(0 0 6px #00e676);
         }
 
+        /* 测量成果处理按钮金色主题 */
+        .measure-btn {
+            background: linear-gradient(135deg, rgba(255, 180, 0, 0.1), rgba(255, 140, 0, 0.1));
+            border-color: rgba(255, 180, 0, 0.25);
+        }
+
+        .measure-btn::before {
+            background: linear-gradient(90deg, transparent, rgba(255, 180, 0, 0.15), transparent);
+        }
+
+        .measure-btn:active {
+            background: linear-gradient(135deg, rgba(255, 180, 0, 0.2), rgba(255, 140, 0, 0.2));
+            border-color: rgba(255, 180, 0, 0.6);
+            box-shadow: 0 0 40px rgba(255, 180, 0, 0.25);
+        }
+
+        .measure-btn .cpt-btn-title {
+            background: linear-gradient(135deg, #ffb400, #ff8c00);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .measure-btn .cpt-btn-icon {
+            filter: drop-shadow(0 0 6px #ffb400);
+        }
+
         /* 平台标题 */
         .platform-header {
             text-align: center;
@@ -694,6 +720,12 @@
                 transform: translateY(-2px);
                 box-shadow: 0 8px 40px rgba(0, 230, 118, 0.2);
                 border-color: rgba(0, 230, 118, 0.5);
+            }
+
+            .measure-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 40px rgba(255, 180, 0, 0.2);
+                border-color: rgba(255, 180, 0, 0.5);
             }
 
             /* PC 端底部 */
@@ -1454,6 +1486,16 @@
                             <div class="cpt-btn-sub">Coordinate Query System</div>
                         </span>
                     </button>
+
+                    <!-- 测量成果处理按钮 -->
+                    <button class="cpt-btn measure-btn" onclick="openMeasure()">
+                        <span class="cpt-btn-icon">📏</span>
+                        <span class="cpt-btn-text">
+                            <div class="cpt-btn-title">测量成果处理</div>
+                            <div class="cpt-btn-sub">Survey Data Processor</div>
+                        </span>
+                    </button>
+
                 </div>
             </div>
 
@@ -1506,6 +1548,8 @@
                 isLoggedIn = true;
                 loginAttempts = 0;
                 errorEl.textContent = '';
+                // 会话级登录状态（关闭标签页后失效）
+                sessionStorage.setItem('gsh_logged_in', 'true');
 
                 // 显示主页并初始化动画
                 const appEl = document.getElementById('app');
@@ -1784,6 +1828,36 @@
             }, 300);
         }
 
+        // ========== 打开测量成果处理 ==========
+        function openMeasure() {
+            const btn = event?.target?.closest('.measure-btn');
+            if (btn) {
+                btn.style.transform = 'scale(0.95)';
+                setTimeout(() => { btn.style.transform = ''; }, 150);
+            }
+
+            const app = document.getElementById('app');
+            const flash = document.createElement('div');
+            flash.style.cssText = `
+                position: absolute;
+                top: 50%; left: 50%;
+                width: 10px; height: 10px;
+                border-radius: 50%;
+                background: rgba(255,180,0,0.6);
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 10;
+                animation: flashExpand 0.6s ease-out forwards;
+            `;
+            app.appendChild(flash);
+            setTimeout(() => flash.remove(), 600);
+
+            // 跳转到测量成果处理页面
+            setTimeout(() => {
+                window.location.href = 'cl.html';
+            }, 300);
+        }
+
         // ========== 导航切换 ==========
 
         // 添加闪光动画样式
@@ -1933,6 +2007,19 @@
 
         // 页面加载时启动登录层背景动画
         initLoginBg();
+
+        // ========== 自动登录检测 ==========
+        function autoLogin() {
+            if (sessionStorage.getItem('gsh_logged_in') === 'true') {
+                isLoggedIn = true;
+                const appEl = document.getElementById('app');
+                const loginOverlay = document.getElementById('loginOverlay');
+                appEl.classList.add('visible');
+                loginOverlay.style.display = 'none';
+                ensureMainInit();
+            }
+        }
+        autoLogin();
 
         // ========== 初始化 ==========
         function init() {
